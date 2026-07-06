@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de QR Code</title>
+  <script src="assets/js/qrcode.min.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Gerador de QR</h1>
+        <!--<p class="subtitle">Crie um QR code escaneavel, visualize em uma arte de banner e baixe em PNG ou SVG para usar no design.</p>-->
+      </div>
+      <div class="status" id="status">Pronto para gerar</div>
+    </header>
+
+    <section class="workspace">
+      <form class="panel controls" id="qrForm">
+        <div class="field">
+          <label for="qrText">Link ou conteudo do QR</label>
+          <input id="qrText" type="url" value="https://www.seusite.com.br/promocao" placeholder="https://www.seusite.com.br/promocao">
+          <p class="hint">Para banner, prefira um link curto. Se mudar a campanha depois, use uma URL fixa que redireciona para o destino novo.</p>
+        </div>
+
+        <div class="inline-grid">
+          <div class="field">
+            <label for="qrSize">Tamanho</label>
+            <select id="qrSize">
+              <option value="768">768 px</option>
+              <option value="1024" selected>1024 px</option>
+              <option value="1536">1536 px</option>
+              <option value="2048">2048 px</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="errorLevel">Correcao</label>
+            <select id="errorLevel">
+              <option value="M">Media</option>
+              <option value="Q">Alta</option>
+              <option value="H" selected>Maxima</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-grid">
+          <div class="field">
+            <label for="darkColor">Cor do QR</label>
+            <div class="color-row">
+              <input id="darkColor" type="color" value="#111827">
+              <input id="darkColorText" type="text" value="#111827" maxlength="7">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lightColor">Fundo</label>
+            <div class="color-row">
+              <input id="lightColor" type="color" value="#ffffff">
+              <input id="lightColorText" type="text" value="#ffffff" maxlength="7">
+            </div>
+          </div>
+        </div>
+
+        <button class="button" type="submit">Gerar QR</button>
+
+        <div class="actions">
+          <button class="button secondary" type="button" id="downloadPng">Baixar PNG</button>
+          <button class="button secondary" type="button" id="downloadSvg">Baixar SVG</button>
+        </div>
+
+        <p class="hint">Teste o QR no celular antes de imprimir. Em banner fisico, mantenha margem branca e alto contraste.</p>
+      </form>
+
+      <div class="preview-area">
+        <section class="panel banner" id="bannerPreview">
+          <div class="qr-block">
+            <!--<span class="eyebrow">Escaneie pelo celular</span>-->
+            <canvas id="qrCanvas" width="1024" height="1024" aria-label="QR code gerado"></canvas>
+            <!--<p class="qr-caption">Escaneie aqui</p>-->
+          </div>
+        </section>
+
+        <section class="panel quality">
+          <h2>Checklist para impressao</h2>
+          <div class="checks" id="checks"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
