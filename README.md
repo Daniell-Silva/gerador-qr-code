@@ -34,3 +34,4 @@ qr-code-banner/
 ```
 
 O arquivo `qrcode.min.js` fica local no projeto, entao a pagina nao depende de CDN para gerar o QR code.
+# gerador-qr-code
